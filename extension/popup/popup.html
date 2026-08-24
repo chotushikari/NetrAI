@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PrivAgent</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="header">
+    <div class="logo">🛡 PrivAgent</div>
+    <div class="subtitle">Privacy-Preserving Browser Agent</div>
+  </div>
+
+  <!-- Task input -->
+  <div class="section" id="input-section">
+    <textarea id="task-input" placeholder="What should the agent do? e.g. Fill and submit this registration form"></textarea>
+    <div class="btn-row">
+      <button id="start-btn" class="btn primary">▶ Start Agent</button>
+      <button id="stop-btn" class="btn danger" disabled>■ Stop</button>
+    </div>
+  </div>
+
+  <!-- Status -->
+  <div class="section" id="status-section" style="display:none">
+    <div class="status-bar">
+      <div class="spinner" id="spinner"></div>
+      <span id="status-text">Initializing...</span>
+    </div>
+    <div id="action-log"></div>
+  </div>
+
+  <!-- Before / After preview -->
+  <div class="section" id="preview-section" style="display:none">
+    <div class="preview-header">Screen Sanitization Preview</div>
+    <div class="preview-row">
+      <div class="preview-box">
+        <div class="preview-label raw">Raw (private)</div>
+        <img id="raw-preview" alt="Raw screenshot" />
+      </div>
+      <div class="preview-arrow">→</div>
+      <div class="preview-box">
+        <div class="preview-label sanitized">Sanitized (sent to AI)</div>
+        <img id="sanitized-preview" alt="Sanitized screenshot" />
+      </div>
+    </div>
+    <div id="redaction-count" class="redaction-count"></div>
+  </div>
+
+  <!-- Ask user -->
+  <div class="section" id="ask-section" style="display:none">
+    <div class="ask-label" id="ask-question"></div>
+    <input id="ask-input" type="text" placeholder="Your answer..." />
+    <button id="ask-submit" class="btn primary">Submit</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
